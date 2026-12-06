@@ -2,6 +2,10 @@
 
 Ask questions about your own notes, manuals, and PDFs. LocalDocs finds relevant passages, sends only those passages to a **local Ollama model**, and shows the excerpts it used so you can check the answer.
 
+**Owner and maintainer:** Pranav Rakesh Yewale. Initial implementation created with AI-assisted coding.
+
+**GitHub:** [@pranavyewale25](https://github.com/pranavyewale25) · [Portfolio repository](https://github.com/pranavyewale25/portfolio).
+
 ## What it does
 
 - Searches a folder of Markdown, text, CSV, JSON, log, and PDF files.
@@ -46,6 +50,14 @@ The app uses Ollama's local API documented at [docs.ollama.com/api](https://docs
 
 Please use synthetic documents in bug reports. Never attach confidential files, personal records, or private prompts. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Tests
+
+Run the retrieval and file-boundary checks with:
+
+```sh
+python -m unittest discover -s tests -v
+```
+
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. Copyright (c) 2026 Pranav Rakesh Yewale. See [LICENSE](LICENSE).
