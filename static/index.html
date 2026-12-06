@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <title>LocalDocs AI</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Document library">
+      <a class="brand" href="/" aria-label="LocalDocs home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span><strong>LocalDocs</strong><small>AI workspace</small></span>
+      </a>
+
+      <div class="privacy-card">
+        <span class="privacy-icon" aria-hidden="true">●</span>
+        <div><strong>Private by design</strong><p>Files stay in your chosen folder. Answers run through local Ollama.</p></div>
+      </div>
+
+      <div class="library-heading">
+        <div><span class="eyebrow">YOUR FILES</span><span id="file-count" class="count-pill">0</span></div>
+        <button id="refresh-button" class="icon-button" type="button" aria-label="Refresh file list" title="Refresh file list">↻</button>
+      </div>
+      <p id="folder-name" class="folder-name">Loading folder…</p>
+      <button id="all-files-button" class="file-row selected" type="button">
+        <span class="file-icon">▤</span><span>All documents</span><span id="all-count" class="file-count">0</span>
+      </button>
+      <div id="file-list" class="file-list" aria-label="Choose one document"></div>
+      <p id="empty-library" class="empty-library" hidden>No supported files found. Add TXT, Markdown, CSV, JSON, LOG, or PDF files to your folder.</p>
+
+      <div class="sidebar-bottom">
+        <span class="connection-dot" id="connection-dot"></span>
+        <span id="connection-label">Checking local model…</span>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div><span class="eyebrow">LOCAL KNOWLEDGE ASSISTANT</span><h1>Ask your documents</h1></div>
+        <label class="model-control" for="model-select">
+          <span>LOCAL MODEL</span>
+          <select id="model-select" disabled aria-label="Choose a local model"><option>Checking Ollama…</option></select>
+        </label>
+      </header>
+
+      <section id="setup-banner" class="setup-banner" hidden aria-live="polite">
+        <div class="setup-symbol" aria-hidden="true">!</div>
+        <div><strong>Connect a local model</strong><p>Start Ollama and install a model. Then refresh this page to connect.</p></div>
+        <a href="https://ollama.com/download" target="_blank" rel="noreferrer">Get Ollama ↗</a>
+      </section>
+
+      <section class="conversation" aria-label="Answer">
+        <div id="welcome-panel" class="welcome-panel">
+          <div class="welcome-orb" aria-hidden="true"><span>✳</span></div>
+          <span class="eyebrow">YOUR FILES, CONNECTED</span>
+          <h2>Find the answer hiding<br>in your documents.</h2>
+          <p>Ask a question in plain language. LocalDocs searches your selected files and shows the excerpts behind its answer.</p>
+          <div class="suggestion-grid" aria-label="Example questions">
+            <button type="button" class="suggestion" data-question="Summarize the key points in my documents">Summarize the key points <span>↗</span></button>
+            <button type="button" class="suggestion" data-question="What deadlines or dates are mentioned?">Find dates and deadlines <span>↗</span></button>
+            <button type="button" class="suggestion" data-question="What decisions have been made?">Find decisions <span>↗</span></button>
+            <button type="button" class="suggestion" data-question="What should I follow up on next?">Find follow-up actions <span>↗</span></button>
+          </div>
+        </div>
+
+        <div id="loading-panel" class="loading-panel" hidden aria-live="polite">
+          <span class="loader" aria-hidden="true"></span><span>Reading the relevant passages…</span>
+        </div>
+
+        <article id="answer-panel" class="answer-panel" hidden aria-live="polite">
+          <div class="answer-heading"><div><span class="eyebrow">ANSWER</span><span id="source-count" class="count-pill">0 sources</span></div><button id="copy-button" class="copy-button" type="button">Copy answer</button></div>
+          <div id="answer-text" class="answer-text"></div>
+          <div id="sources-panel" class="sources-panel"></div>
+        </article>
+      </section>
+
+      <div class="composer-wrap">
+        <form id="question-form" class="composer">
+          <label class="sr-only" for="question-input">Ask a question about your documents</label>
+          <textarea id="question-input" rows="2" maxlength="4000" placeholder="Ask anything about your documents…" required></textarea>
+          <div class="composer-footer"><span id="scope-label">Searching all documents</span><div><span id="character-count">0 / 4,000</span><button id="ask-button" class="ask-button" type="submit" disabled>Ask <span aria-hidden="true">↑</span></button></div></div>
+        </form>
+        <p class="fine-print">LocalDocs can make mistakes. Check the cited excerpts before relying on an answer.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
