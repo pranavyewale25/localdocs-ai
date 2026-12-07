@@ -18,6 +18,24 @@ class LocalDocsTests(unittest.TestCase):
         chunks = [{"file": "manual.md", "chunk": 1, "text": "The garden hose has a 20 meter reach."}]
         self.assertEqual(server.retrieve("What is the database migration?", chunks), [])
 
+    def test_retrieval_prioritizes_rare_query_terms(self):
+        chunks = [
+            {"file": "frequent.md", "chunk": 1, "text": "deployment " * 50},
+            {"file": "schedule.md", "chunk": 1, "text": "deployment schedule"},
+            {"file": "release.md", "chunk": 1, "text": "deployment checklist"},
+            {"file": "rotation.md", "chunk": 1, "text": "token rotation checklist for the deployment pipeline"},
+        ]
+        results = server.retrieve("deployment token", chunks)
+        self.assertEqual(results[0]["file"], "rotation.md")
+
+    def test_retrieval_penalizes_long_passages_with_same_matches(self):
+        chunks = [
+            {"file": "long.md", "chunk": 1, "text": "database migration " + "irrelevant filler " * 100},
+            {"file": "short.md", "chunk": 1, "text": "database migration"},
+        ]
+        results = server.retrieve("database migration", chunks)
+        self.assertEqual(results[0]["file"], "short.md")
+
     def test_split_chunks_respects_maximum(self):
         chunks = server.split_chunks("word " * 2500)
         self.assertGreater(len(chunks), 1)

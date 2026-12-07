@@ -33,7 +33,7 @@ Use `--port 8766` if port 8765 is already occupied. The app only lists local mod
 
 ## How retrieval works
 
-LocalDocs splits supported files into overlapping text excerpts, ranks them against the question with a lightweight keyword scorer, and sends the best matching excerpts to Ollama's local `/api/chat` endpoint. The model is instructed to answer from those excerpts and cite them. This is intentionally small and transparent; it does not create a vector database or upload documents to a hosted service.
+LocalDocs splits supported files into overlapping text excerpts and ranks them with a lightweight BM25-style lexical scorer. It gives rare matching terms more weight, normalizes for excerpt length, and adds a small boost for exact query phrases. The best matching excerpts go to Ollama's local `/api/chat` endpoint; the model is instructed to answer from those excerpts and cite them. This is intentionally small and transparent: it does not create a vector database or upload documents to a hosted service, and lexical search can still miss paraphrases.
 
 ## Limits and privacy
 

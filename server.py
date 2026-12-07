@@ -113,15 +113,30 @@ def load_chunks(root: Path, selected: str | None = None) -> list[dict[str, objec
 
 def retrieve(question: str, chunks: list[dict[str, object]], limit: int = 6) -> list[dict[str, object]]:
     query_terms = [term for term in tokens(question) if term not in STOP_WORDS]
-    if not query_terms:
+    if not query_terms or not chunks:
         return []
     query_counts = Counter(query_terms)
+    tokenized = [tokens(str(item["text"])) for item in chunks]
+    document_count = len(tokenized)
+    average_length = sum(map(len, tokenized)) / document_count or 1
+    document_frequency = Counter(
+        term for words in tokenized for term in set(words)
+    )
     scored: list[tuple[float, dict[str, object]]] = []
-    for item in chunks:
-        words = tokens(str(item["text"]))
+    for item, words in zip(chunks, tokenized):
         counts = Counter(words)
-        norm = math.sqrt(max(len(words), 1))
-        score = sum(min(counts[term], 4) * min(query_counts[term], 2) for term in query_counts) / norm
+        length_norm = 1.5 * (1 - 0.75 + 0.75 * len(words) / average_length)
+        score = 0.0
+        for term, query_frequency in query_counts.items():
+            frequency = counts[term]
+            if not frequency:
+                continue
+            inverse_document_frequency = math.log1p(
+                (document_count - document_frequency[term] + 0.5)
+                / (document_frequency[term] + 0.5)
+            )
+            term_frequency = frequency * 2.5 / (frequency + length_norm)
+            score += inverse_document_frequency * term_frequency * min(query_frequency, 2)
         phrase = " ".join(query_terms)
         if len(phrase) > 5 and phrase in str(item["text"]).casefold():
             score += 1.5
